@@ -5,8 +5,225 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Priyanka D — Developer & Designer</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
-<!-- Link to your clean stylesheet -->
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3.0">
+
+<style>
+  /* Hero typography styles */
+  .hero-content h1.hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-content h2.hero-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: inherit;
+    margin-bottom: 1rem;
+  }
+
+  .hero-content p.hero-role {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--muted, #9ca3af);
+    opacity: 0.85;
+    margin-bottom: 1.75rem;
+  }
+
+  /* ACHIEVEMENTS BENTO GRID FIX */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .bento-card {
+    background: var(--card, #141414);
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .bento-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 255, 87, 0.3);
+  }
+  .bento-lg { grid-column: span 2; }
+  .bento-md { grid-column: span 1; }
+  .bento-sm { grid-column: span 3; }
+
+  .bento-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .bento-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(184, 255, 87, 0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .bento-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted, #888);
+  }
+  .bento-badge.metric {
+    background: rgba(184, 255, 87, 0.1);
+    color: var(--accent, #b8ff57);
+    border-color: rgba(184, 255, 87, 0.2);
+  }
+  .bento-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .bento-org {
+    font-size: 0.85rem;
+    color: var(--accent2, #57c8ff);
+    margin-bottom: 0.75rem;
+  }
+  .bento-desc {
+    font-size: 0.9rem;
+    color: var(--muted, #888);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .bento-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent, #b8ff57);
+    border-top: 1px solid var(--border, rgba(255,255,255,0.08));
+    padding-top: 1rem;
+  }
+  .bento-action .arrow { transition: transform 0.2s; }
+  .bento-card:hover .arrow { transform: translateX(4px); }
+
+  /* MODAL POPUPS FIX (Hides PDFs until clicked) */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .modal-content {
+    background: var(--card, #141414);
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    border-radius: 24px;
+    width: 100%;
+    max-width: 600px;
+    padding: 2.5rem;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-content {
+    transform: translateY(0);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    color: var(--text, #f0f0f0);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .modal-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .modal-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--bg3, #1a1a1a);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+  }
+  .m-stat { text-align: center; }
+  .m-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent, #b8ff57);
+    display: block;
+  }
+  .m-lbl { font-size: 0.78rem; color: var(--muted, #888); }
+  .modal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .modal-btn {
+    background: rgba(184, 255, 87, 0.1);
+    border: 1px solid rgba(184, 255, 87, 0.25);
+    color: var(--accent, #b8ff57);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .modal-btn:hover { background: rgba(184, 255, 87, 0.2); }
+
+  @media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-lg, .bento-md, .bento-sm { grid-column: span 1; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content h1.hero-title { font-size: 2.2rem; }
+    .hero-content h2.hero-subtitle { font-size: 1.2rem; }
+    .hero-content p.hero-role { font-size: 0.9rem; }
+  }
+</style>
 </head>
 <body>
 
@@ -31,8 +248,9 @@
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="hero-badge">Available for opportunities</div>
-    <h1>Building <em>Intelligent</em><br/>digital experiences<br/>Through AI, Software Development & Technology.</h1>
-    <p>Computer Science & Engineering Student</p>
+    <h1 class="hero-title">Building <em>Intelligent</em> Digital Experiences</h1>
+    <h2 class="hero-subtitle">Through AI, Software Development & Technology.</h2>
+    <p class="hero-role">Computer Science & Engineering Student</p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View My Work</a>
       <a href="https://www.linkedin.com/in/priyankadhanasekaran" target="_blank" class="btn-secondary">LinkedIn →</a>
@@ -40,16 +258,16 @@
   </div>
   
   <div class="hero-photo">
-  <img src="images/priya.jpg" 
-       alt="Priyanka D" 
-       style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
-  
-  <!-- Fallback placeholder layer -->
-  <div class="hero-photo-placeholder">
-    <div class="initials-circle">PD</div>
-    <span>Priyanka D</span>
+    <img src="images/priya.jpg" 
+         alt="Priyanka D" 
+         style="width: 100%; height: 100%; object-fit: cover; object-position: top center;">
+    
+    <!-- Fallback placeholder layer -->
+    <div class="hero-photo-placeholder">
+      <div class="initials-circle">PD</div>
+      <span>Priyanka D</span>
+    </div>
   </div>
-</div>
 </section>
 
 <!-- MARQUEE -->
@@ -97,14 +315,13 @@
       <div class="section-label">About me</div>
       <h2 class="section-title">Developer who designs, builds and innovates.</h2>
       
-<p>I'm Priyanka D, a final-year Computer Science and Engineering student at Kingston Engineering College with a CGPA of 8.12. I'm passionate about software development, artificial intelligence and building practical technology solutions that combine functionality with intuitive user experiences.</p>
+      <p>I'm Priyanka D, a final-year Computer Science and Engineering student at Kingston Engineering College with a CGPA of 8.12. I'm passionate about software development, artificial intelligence and building practical technology solutions that combine functionality with intuitive user experiences.</p>
 
-<p>I've explored various projects, including an AI-powered career companion for internship matching and interview preparation, full-stack web applications and machine learning-based fraud detection systems. I enjoy turning ideas into practical solutions while continuously learning and exploring new technologies.</p>
+      <p>I've explored various projects, including an AI-powered career companion for internship matching and interview preparation, full-stack web applications and machine learning-based fraud detection systems. I enjoy turning ideas into practical solutions while continuously learning and exploring new technologies.</p>
 
-<p>Beyond development, I serve as a GeeksforGeeks Campus Mantri at my college, encouraging technical learning, student engagement and participation in technology-driven initiatives.</p>
+      <p>Beyond development, I serve as a GeeksforGeeks Campus Mantri at my college, encouraging technical learning, student engagement and participation in technology-driven initiatives.</p>
 
-<div class="about-stats">
-
+      <div class="about-stats">
         <div class="stat-card"><span class="num">8.12</span><span class="label">CGPA · B.E. CSE</span></div>
         <div class="stat-card"><span class="num">BHEL</span><span class="label">Internship Experience</span></div>
         <div class="stat-card"><span class="num">4+</span><span class="label">Featured Projects</span></div>
@@ -627,17 +844,19 @@
   <h2 class="section-title">My Resume</h2>
 
   <div style="text-align: center; margin-top: 2rem;">
-    <p>
+    <p style="color: var(--muted); margin-bottom: 1.5rem;">
       Explore my professional journey, technical skills, projects, and experience through my updated resume.
     </p>
 
-    <a href="files/Priyanka_Resume.pdf" target="_blank" class="btn">
-       View Resume ↗
-    </a>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="files/Priyanka_Resume.pdf" target="_blank" class="btn-primary">
+         View Resume ↗
+      </a>
 
-    <a href="files/Priyanka_Resume.pdf" download="Priyanka_Resume.pdf" class="btn">
-       Download Resume ↓
-    </a>
+      <a href="files/Priyanka_Resume.pdf" download="Priyanka_Resume.pdf" class="btn-secondary">
+         Download Resume ↓
+      </a>
+    </div>
   </div>
 </section>
 
@@ -669,12 +888,12 @@
 <script>
   function openModal(modalId) {
     document.getElementById(modalId).classList.add('active');
-    document.body.style.overflow = 'hidden'; // Locks body scroll
+    document.body.style.overflow = 'hidden';
   }
 
   function closeModal(modalId) {
     document.getElementById(modalId).classList.remove('active');
-    document.body.style.overflow = 'auto'; // Restores body scroll
+    document.body.style.overflow = 'auto';
   }
 
   function closeModalOnOuterClick(event, modalId) {
@@ -683,7 +902,6 @@
     }
   }
 
-  // Keyboard shortcut: Close modal on 'Esc' key
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-overlay.active').forEach(modal => {
