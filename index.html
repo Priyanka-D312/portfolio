@@ -860,12 +860,38 @@
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="contact-section">
-  <div class="contact-inner">
-    <div class="section-label">Get in touch</div>
-    <h2 class="section-title">Let's build something great together.</h2>
-    <p style="color: var(--muted); margin-top: 1rem;">Available for software development internships, AI/ML engineering roles, and exciting projects.</p>
+    
+<form id="contact-form" class="contact-form">
+
+    <input
+        type="text"
+        id="contact-name"
+        placeholder="Your Name"
+        required
+    >
+
+    <input
+        type="email"
+        id="contact-email"
+        placeholder="Your Email"
+        required
+    >
+
+    <textarea
+        id="contact-message"
+        placeholder="Tell me about your project or opportunity..."
+        rows="5"
+        required
+    ></textarea>
+
+    <button type="submit" class="btn-primary">
+        Send Message
+    </button>
+
+    <p id="form-status"></p>
+
+</form>
+
     <div class="contact-links">
       <a href="mailto:priyankadhanasekaran2005@gmail.com" class="contact-link primary-link">✉ Email me</a>
       <a href="https://www.linkedin.com/in/priyankadhanasekaran" target="_blank" class="contact-link">LinkedIn</a>
@@ -910,6 +936,9 @@
       });
     }
   });
+</script>
+<script type="module" src="assets/js/contact.js">
+  
 </script>
 
 </body>
